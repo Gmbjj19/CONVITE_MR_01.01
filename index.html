@@ -6,6 +6,9 @@
 <meta name="theme-color" content="#071433">
 <title>Marilhya Eduarda — Convite de 15 Anos</title>
 <meta name="description" content="Convite digital de 15 anos de Marilhya Eduarda. Sexta-feira, 29 de janeiro de 2027, a partir das 19h no Buffet DF, São Paulo.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Marilhya Eduarda — Convite de 15 Anos">
+<meta property="og:description" content="Vem celebrar comigo esta data inesquecível! Sexta-feira, 29 de janeiro de 2027, a partir das 19h no Buffet DF, São Paulo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
@@ -33,6 +36,7 @@ html{
   scroll-behavior:smooth;
   scroll-padding-top:calc(20px + env(safe-area-inset-top,0px));
   background:var(--navy-deep);
+  overflow-x:clip;
 }
 body{
   margin:0;
@@ -49,6 +53,8 @@ body{
   text-rendering:optimizeLegibility;
 }
 body.lock{overflow:hidden;height:100dvh}
+body.lock main,body.lock footer{opacity:0;visibility:hidden}
+main,footer{transition:opacity .7s ease}
 :focus-visible{outline:2px solid var(--glow);outline-offset:3px}
 [hidden]{display:none !important}
 
@@ -274,15 +280,15 @@ main{
 .hero-stage{
   position:relative;
   margin:8px 0 34px;
-  padding:10px 8px 14px;
+  padding:12px 14px 16px;
   perspective:1100px;
 }
 /* Tilted silver glitter backing card behind the navy card */
 .backing-card{
   position:absolute;
-  inset:12px 10px 14px 10px;
+  inset:12px 14px 16px 14px;
   border-radius:24px;
-  transform:rotate(2.3deg) translate(5px,-3px);
+  transform:rotate(2.6deg) translate(7px,-4px);
   background-color:#cfd7e7;
   background-image:
     radial-gradient(circle at 18% 22%,rgba(255,255,255,.95) 0 1.2px,transparent 1.6px),
@@ -410,15 +416,17 @@ body.calm .hero-glare{display:none}
 }
 .edge-vscroll{width:16px;height:68px;flex:0 0 auto;color:var(--silver-2)}
 
-/* Stroke draw-in animation for filigree SVGs */
-.hero-perimeter .draw{
+/* Stroke draw-in animation for filigree SVGs (custom property pierces <use> shadow DOM) */
+.hero-perimeter{--filigree-offset:260}
+body.opened .hero-perimeter,
+body.calm .hero-perimeter{--filigree-offset:0}
+#sym-corner path.draw,
+#sym-vscroll path.draw,
+#sym-crest path.draw,
+#sym-wingrule path.draw{
   stroke-dasharray:260;
-  stroke-dashoffset:260;
+  stroke-dashoffset:var(--filigree-offset,0);
   transition:stroke-dashoffset 1.6s var(--ease-lux);
-}
-body.opened .hero-perimeter .draw,
-body.calm .hero-perimeter .draw{
-  stroke-dashoffset:0;
 }
 
 /* Hero inner content */
@@ -447,7 +455,7 @@ body.calm .hero-perimeter .draw{
   content:"";
   position:absolute;
   inset:-10px 4px;
-  background:radial-gradient(ellipse 84% 72% at 50% 50%,rgba(5,14,38,.78) 0%,rgba(7,20,51,.46) 54%,transparent 82%);
+  background:radial-gradient(ellipse 84% 72% at 50% 50%,rgba(5,14,38,.86) 0%,rgba(7,20,51,.56) 54%,transparent 82%);
   pointer-events:none;
   z-index:-1;
 }
@@ -656,6 +664,7 @@ body.calm .hero-perimeter .draw{
   background:rgba(4,11,29,.44);
   border:1px solid rgba(195,205,226,.16);
 }
+.det-item>div{min-width:0}
 .det-item.dress{
   background:linear-gradient(135deg,rgba(24,55,122,.42),rgba(4,11,29,.58));
   border-color:rgba(169,197,255,.32);
@@ -1053,15 +1062,18 @@ footer .sig{
 /* Choreographed scroll reveals */
 .rv{
   opacity:0;
-  transform:translateY(18px);
-  filter:blur(4px);
-  transition:opacity .85s var(--ease-lux),transform .85s var(--ease-lux),filter .85s var(--ease-lux);
+  transform:translateY(16px);
+  transition:opacity .8s var(--ease-lux),transform .8s var(--ease-lux);
   transition-delay:var(--d,0s);
 }
 .rv.on{
   opacity:1;
   transform:none;
-  filter:none;
+}
+body.instant .rv{
+  transition:none !important;
+  opacity:1;
+  transform:none;
 }
 body.calm .rv,
 body.calm #cover,
@@ -1070,7 +1082,7 @@ body.calm .acc{
   transition:none !important;
   animation:none !important;
 }
-body.calm .rv{opacity:1;transform:none;filter:none}
+body.calm .rv{opacity:1;transform:none}
 
 @media (max-width:420px){
   main{padding:calc(18px + env(safe-area-inset-top,0px)) 14px 32px}
@@ -1156,10 +1168,10 @@ body.calm .rv{opacity:1;transform:none;filter:none}
     </div>
 
     <p class="cover-kicker">Convite de 15 Anos</p>
-    <h1 class="cover-name foil">
+    <p class="cover-name foil">
       <span>Marilhya</span>
       <span>Eduarda</span>
-    </h1>
+    </p>
     <p class="cover-sub">Você é meu convidado especial</p>
 
     <button class="cta-foil cover-cta" id="openBtn" type="button">
@@ -1173,7 +1185,7 @@ body.calm .rv{opacity:1;transform:none;filter:none}
 <main id="inv" tabindex="-1">
 
   <!-- 1. HERO CARD (DIGITAL TWIN OF ORIGINAL ARTWORK) -->
-  <section class="hero-stage" aria-labelledby="heroName">
+  <section class="hero-stage" id="convite" aria-labelledby="heroName">
     <div class="backing-card" aria-hidden="true"></div>
 
     <article class="hero-card" id="heroCard">
@@ -1216,10 +1228,10 @@ body.calm .rv{opacity:1;transform:none;filter:none}
         <div class="name-lockup rv" style="--d:.12s">
           <svg class="spark-side s1" aria-hidden="true"><use href="#sym-star"/></svg>
           <svg class="spark-side s2" aria-hidden="true"><use href="#sym-star"/></svg>
-          <h2 id="heroName" class="hero-name foil">
+          <h1 id="heroName" class="hero-name foil">
             <span>Marilhya</span>
             <span class="ln2">Eduarda</span>
-          </h2>
+          </h1>
         </div>
 
         <svg class="crest-orn flip rv" style="--d:.2s" aria-hidden="true"><use href="#sym-crest"/></svg>
@@ -1394,7 +1406,7 @@ body.calm .rv{opacity:1;transform:none;filter:none}
     </div>
 
     <p class="host-note" id="hostNote">
-      <strong>Nota aos anfitriões:</strong> para envio direto pelo WhatsApp, preencha <code>CONFIG.whatsapp</code> (ou <code>CONFIG.endpoint</code>) no início do <code>&lt;script&gt;</code>. Enquanto não configurado, os convidados podem copiar a mensagem pronta com um clique.
+      <strong>Nota aos anfitriões:</strong> para salvar automaticamente no Google Sheets (<code>CONFIG.endpoint</code>) ou enviar pelo WhatsApp (<code>CONFIG.whatsapp</code>), preencha no início do <code>&lt;script&gt;</code>. Enquanto não configurado, os convidados podem copiar a mensagem pronta com um clique.
     </p>
   </section>
 
@@ -1427,7 +1439,7 @@ var CONFIG = {
   whatsapp: "",      // Ex.: "5511999999999" (somente dígitos, DDI + DDD + número)
   email: "",         // Opcional: e-mail de contato para exibição
   rsvpDeadline: "",  // Opcional: Ex.: "10/01/2027"
-  endpoint: "",      // Opcional: URL de endpoint JSON (POST)
+  endpoint: "https://script.google.com/macros/s/AKfycbxaT6MgiemMqK_Z_quim5cG3PApKQWLozRMp2uZYgZSyKj8vHSzbhPwn8hbATWbNd9p/exec",      // Cole aqui a URL do App da Web do Google Apps Script: https://script.google.com/macros/s/.../exec
   endereco: "Praça Comandante Eduardo de Oliveira, 158/160, Parque Edu Chaves, São Paulo, SP, 02233-060"
 };
 var EVENT_ISO = "2027-01-29T19:00:00-03:00";
@@ -1440,7 +1452,15 @@ var STORAGE_KEY = "convite_me_15_rsvp_v1";
   var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var soundOn = true;
   var compCount = 0;
+  var rsvpId = "";
   var audioCtx = null;
+
+  function getRsvpId() {
+    if (!rsvpId) {
+      rsvpId = "rsvp_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 8);
+    }
+    return rsvpId;
+  }
 
   /* ---------- Utilities ---------- */
   var toastTimer = 0;
@@ -1537,7 +1557,7 @@ var STORAGE_KEY = "convite_me_15_rsvp_v1";
         r: 24 + Math.random() * 58,
         vx: (Math.random() - 0.5) * 0.14,
         vy: -0.06 - Math.random() * 0.12,
-        a: 0.03 + Math.random() * 0.055,
+        a: 0.045 + Math.random() * 0.05,
         hue: Math.random() > 0.4 ? "220,232,255" : "169,197,255"
       });
     }
@@ -1667,34 +1687,34 @@ var STORAGE_KEY = "convite_me_15_rsvp_v1";
     gl.height = gH * dpr;
     glCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    var count = gW < 420 ? 520 : 760;
+    var count = gW < 420 ? 900 : 1300;
     specks = [];
     for (var i = 0; i < count; i++) {
       // Exponential distribution concentrated along top edge, cascading down
-      var u = Math.pow(Math.random(), 2.05);
-      var y = u * gH * 0.96;
+      var u = Math.pow(Math.random(), 2.1);
+      var y = u * gH * 0.98;
       var x = Math.random() * gW;
-      // Slight radial scatter around upper center like original card
-      var size = 0.55 + (1 - u) * 1.45 * Math.random() + 0.35;
+      var size = 0.5 + (1 - u) * 1.55 * Math.random() + 0.3;
       var tone = Math.random();
-      var col = tone > 0.65 ? "#ffffff" : (tone > 0.25 ? "#d2dcf0" : "#8e9dba");
+      var col = tone > 0.7 ? "#ffffff" : (tone > 0.42 ? "#e2e8f5" : (tone > 0.16 ? "#b8c4dc" : "#7b8aa8"));
       specks.push({
         x: x,
         y: y,
         r: size,
-        baseA: (1 - u * 0.78) * (0.45 + Math.random() * 0.55),
+        baseA: (1 - u * 0.72) * (0.5 + Math.random() * 0.5),
         p: Math.random() * Math.PI * 2,
-        spd: 0.018 + Math.random() * 0.04,
+        spd: 0.018 + Math.random() * 0.042,
         col: col
       });
     }
 
     flares = [
-      { x: gW * 0.19, y: gH * 0.34, r: 7.5, p: 0.4 },
-      { x: gW * 0.82, y: gH * 0.28, r: 6.5, p: 1.9 },
-      { x: gW * 0.86, y: gH * 0.68, r: 8.5, p: 3.1 },
-      { x: gW * 0.14, y: gH * 0.72, r: 5.5, p: 4.5 },
-      { x: gW * 0.52, y: gH * 0.14, r: 6.0, p: 2.4 }
+      { x: gW * 0.17, y: gH * 0.30, r: 8.5, p: 0.4 },
+      { x: gW * 0.83, y: gH * 0.25, r: 7.5, p: 1.9 },
+      { x: gW * 0.87, y: gH * 0.66, r: 9.2, p: 3.1 },
+      { x: gW * 0.13, y: gH * 0.69, r: 6.2, p: 4.5 },
+      { x: gW * 0.54, y: gH * 0.12, r: 7.0, p: 2.4 },
+      { x: gW * 0.34, y: gH * 0.19, r: 5.8, p: 5.1 }
     ];
   }
 
@@ -1702,11 +1722,11 @@ var STORAGE_KEY = "convite_me_15_rsvp_v1";
     if (!gW || !gH) return;
     glCtx.clearRect(0, 0, gW, gH);
 
-    // Subtle silver mist wash at top edge
+    // Rich silver mist wash at top edge cascading softly into navy
     var wash = glCtx.createLinearGradient(0, 0, 0, gH);
-    wash.addColorStop(0, "rgba(235,241,255,0.34)");
-    wash.addColorStop(0.32, "rgba(195,208,234,0.16)");
-    wash.addColorStop(0.75, "rgba(140,162,206,0.04)");
+    wash.addColorStop(0, "rgba(232,239,255,0.62)");
+    wash.addColorStop(0.28, "rgba(195,208,234,0.34)");
+    wash.addColorStop(0.68, "rgba(110,136,192,0.08)");
     wash.addColorStop(1, "rgba(7,20,51,0)");
     glCtx.fillStyle = wash;
     glCtx.fillRect(0, 0, gW, gH);
@@ -1766,6 +1786,8 @@ var STORAGE_KEY = "convite_me_15_rsvp_v1";
       if (rafFx) { cancelAnimationFrame(rafFx); rafFx = 0; }
       if (rafGl) { cancelAnimationFrame(rafGl); rafGl = 0; }
       $("heroCard").style.transform = "";
+      var bc = document.querySelector(".backing-card");
+      if (bc) bc.style.transform = "";
       renderFx(true);
       renderGlitter(true);
     } else {
@@ -1807,7 +1829,7 @@ var STORAGE_KEY = "convite_me_15_rsvp_v1";
     }
   }, { passive: true });
 
-  var heroCard = $("heroCard"), heroGlare = $("heroGlare");
+  var heroCard = $("heroCard"), heroGlare = $("heroGlare"), backingCard = document.querySelector(".backing-card");
   var finePtr = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   if (finePtr) {
     heroCard.addEventListener("pointermove", function (e) {
@@ -1818,11 +1840,15 @@ var STORAGE_KEY = "convite_me_15_rsvp_v1";
       var rx = (0.5 - ny) * 6.5; // max ±3.25deg
       var ry = (nx - 0.5) * 6.5;
       heroCard.style.transform = "rotateX(" + rx.toFixed(2) + "deg) rotateY(" + ry.toFixed(2) + "deg)";
+      if (backingCard) {
+        backingCard.style.transform = "rotate(2.6deg) translate(" + (7 - (nx - 0.5) * 10).toFixed(1) + "px," + (-4 - (ny - 0.5) * 8).toFixed(1) + "px)";
+      }
       heroGlare.style.setProperty("--gx", (nx * 100).toFixed(1) + "%");
       heroGlare.style.setProperty("--gy", (ny * 100).toFixed(1) + "%");
     });
     heroCard.addEventListener("pointerleave", function () {
       heroCard.style.transform = "";
+      if (backingCard) backingCard.style.transform = "";
     });
   }
 
@@ -1976,6 +2002,13 @@ var STORAGE_KEY = "convite_me_15_rsvp_v1";
       html += "<br><strong>Acompanhantes:</strong> " + data.acompanhantes;
       if (data.recado) html += "<br><strong>Recado:</strong> \"" + escapeHtml(data.recado) + "\"";
     }
+    if (CONFIG.endpoint) {
+      if (data.synced === true) {
+        html += "<br><strong>Lista:</strong> Salvo automaticamente ✓";
+      } else if (data.synced === false) {
+        html += "<br><strong>Lista:</strong> Não foi possível sincronizar agora — tente alterar e reenviar ou copie sua mensagem abaixo.";
+      }
+    }
     $("receiptSummary").innerHTML = html;
 
     var actions = $("receiptActions");
@@ -1992,9 +2025,19 @@ var STORAGE_KEY = "convite_me_15_rsvp_v1";
       actions.appendChild(waBtn);
     }
 
+    if (CONFIG.email) {
+      var mailBtn = document.createElement("a");
+      mailBtn.className = CONFIG.whatsapp ? "btn-ghost" : "cta-foil";
+      mailBtn.href = "mailto:" + encodeURIComponent(CONFIG.email) +
+        "?subject=" + encodeURIComponent("RSVP 15 Anos — Marilhya Eduarda") +
+        "&body=" + encodeURIComponent(waText);
+      mailBtn.textContent = "Enviar por e-mail";
+      actions.appendChild(mailBtn);
+    }
+
     var copyBtn = document.createElement("button");
     copyBtn.type = "button";
-    copyBtn.className = CONFIG.whatsapp ? "btn-ghost" : "cta-foil";
+    copyBtn.className = (CONFIG.whatsapp || CONFIG.email) ? "btn-ghost" : "cta-foil";
     copyBtn.textContent = "Copiar mensagem de confirmação";
     copyBtn.onclick = function () { copyText(waText, "Mensagem copiada!"); };
     actions.appendChild(copyBtn);
@@ -2034,9 +2077,11 @@ var STORAGE_KEY = "convite_me_15_rsvp_v1";
     }
 
     var payload = {
+      id: getRsvpId(),
       nome: nome,
       presenca: chosen.value,
       acompanhantes: chosen.value === "sim" ? compCount : 0,
+      totalPessoas: chosen.value === "sim" ? 1 + compCount : 0,
       recado: chosen.value === "sim" ? $("recado").value.trim() : "",
       savedAt: new Date().toISOString()
     };
@@ -2050,18 +2095,33 @@ var STORAGE_KEY = "convite_me_15_rsvp_v1";
     }
 
     if (CONFIG.endpoint) {
-      st.textContent = "Enviando confirmação…";
+      var submitBtn = $("rsvpForm").querySelector('button[type="submit"]');
+      var origLabel = submitBtn ? submitBtn.textContent : "Confirmar Presença";
+      if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = "Enviando…"; }
+      st.textContent = "Salvando sua confirmação…";
       fetch(CONFIG.endpoint, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        redirect: "follow",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify(payload)
       }).then(function (res) {
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        showReceipt(payload);
+        return res.text().then(function (txt) {
+          var data = {};
+          try { data = JSON.parse(txt); } catch (err) { /* ignore */ }
+          if (!res.ok || data.ok === false) throw new Error("HTTP " + res.status);
+          payload.synced = true;
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(payload)); } catch (err) { /* ignore */ }
+          st.textContent = "";
+          showReceipt(payload);
+        });
       }).catch(function () {
+        payload.synced = false;
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(payload)); } catch (err) { /* ignore */ }
         st.className = "bad";
-        st.textContent = "Não foi possível enviar ao servidor agora. Você pode copiar sua mensagem abaixo.";
+        st.textContent = "Não foi possível salvar online agora. Você pode tentar novamente ou copiar sua mensagem abaixo.";
         showReceipt(payload);
+      }).finally(function () {
+        if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = origLabel; }
       });
     } else {
       showReceipt(payload);
@@ -2074,6 +2134,7 @@ var STORAGE_KEY = "convite_me_15_rsvp_v1";
     if (saved) {
       var parsed = JSON.parse(saved);
       if (parsed && parsed.nome && parsed.presenca) {
+        if (parsed.id) rsvpId = parsed.id;
         $("nome").value = parsed.nome;
         compCount = parsed.acompanhantes || 0;
         syncStepper();
@@ -2108,6 +2169,16 @@ var STORAGE_KEY = "convite_me_15_rsvp_v1";
       if (!rafGl) loopGl();
     }
   });
+
+  /* Direct anchor deep-link support (#convite, #detalhes, #rsvpCard) */
+  if (/^#(convite|detalhes|rsvpCard)$/i.test(window.location.hash)) {
+    $("cover").hidden = true;
+    body.classList.remove("lock");
+    body.classList.add("opened", "instant");
+    document.querySelectorAll(".rv").forEach(function (el) { el.classList.add("on"); });
+    initGlitter();
+    if (calm) renderGlitter(true);
+  }
 
   setCalm(calm);
 })();
