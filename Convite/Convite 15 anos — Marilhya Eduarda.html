@@ -1,0 +1,2116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#071433">
+<title>Marilhya Eduarda — Convite de 15 Anos</title>
+<meta name="description" content="Convite digital de 15 anos de Marilhya Eduarda. Sexta-feira, 29 de janeiro de 2027, a partir das 19h no Buffet DF, São Paulo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+<style>
+:root{
+  color-scheme:dark;
+  --navy-deep:#040b1d;
+  --navy:#071433;
+  --navy-mid:#0b1e4b;
+  --navy-top:#122c6b;
+  --silver-1:#7e8ca8;
+  --silver-2:#c3cde2;
+  --silver-3:#eef3ff;
+  --silver-bright:#ffffff;
+  --ink:#f2f5fc;
+  --muted:#aebad4;
+  --glow:#a9c5ff;
+  --glass:rgba(10,25,62,.72);
+  --glass-border:rgba(205,216,238,.28);
+  --radius-card:22px;
+  --ease-lux:cubic-bezier(.22,1,.36,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{
+  scroll-behavior:smooth;
+  scroll-padding-top:calc(20px + env(safe-area-inset-top,0px));
+  background:var(--navy-deep);
+}
+body{
+  margin:0;
+  min-height:100dvh;
+  background:
+    radial-gradient(120% 75% at 50% -8%,rgba(34,74,158,.48) 0%,rgba(11,30,75,.88) 48%,var(--navy-deep) 100%),
+    linear-gradient(180deg,var(--navy-mid) 0%,var(--navy) 52%,var(--navy-deep) 100%);
+  color:var(--ink);
+  font-family:"Cormorant Garamond",Georgia,serif;
+  font-size:1.2rem;
+  line-height:1.52;
+  overflow-x:clip;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+body.lock{overflow:hidden;height:100dvh}
+:focus-visible{outline:2px solid var(--glow);outline-offset:3px}
+[hidden]{display:none !important}
+
+/* Top scroll progress */
+#scrollBar{
+  position:fixed;
+  top:0;left:0;right:0;
+  height:2px;
+  z-index:45;
+  transform-origin:0 50%;
+  transform:scaleX(0);
+  background:linear-gradient(90deg,rgba(169,197,255,.35),#ffffff,rgba(195,205,226,.85));
+  box-shadow:0 0 10px rgba(169,197,255,.65);
+  pointer-events:none;
+}
+
+/* Global bokeh & stardust canvas */
+#fx{
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  z-index:25;
+}
+
+/* Liquid metallic silver foil text */
+.foil{
+  background:linear-gradient(105deg,#8d9ab6 0%,#e9effc 18%,#ffffff 34%,#b3bfd8 52%,#f7faff 68%,#c3cde2 84%,#7e8ca8 100%);
+  background-size:240% 100%;
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  -webkit-text-fill-color:transparent;
+}
+body:not(.calm) .foil{animation:foilSheen 7.5s linear infinite}
+@keyframes foilSheen{
+  0%{background-position:120% 0}
+  100%{background-position:-120% 0}
+}
+
+/* ======================== COVER ======================== */
+#cover{
+  position:fixed;
+  inset:0;
+  z-index:30;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:calc(20px + env(safe-area-inset-top,0px)) 20px calc(20px + env(safe-area-inset-bottom,0px));
+  background:
+    radial-gradient(95% 70% at 50% 12%,rgba(28,64,142,.78) 0%,rgba(7,20,51,.92) 58%,rgba(4,11,29,.97) 100%);
+  backdrop-filter:blur(6px);
+  -webkit-backdrop-filter:blur(6px);
+  transition:opacity .95s var(--ease-lux),transform .95s var(--ease-lux),filter .95s var(--ease-lux);
+}
+#cover.out{
+  opacity:0;
+  transform:scale(1.06);
+  filter:blur(8px);
+  pointer-events:none;
+}
+.cover-frame{
+  position:absolute;
+  inset:calc(16px + env(safe-area-inset-top,0px)) 16px calc(16px + env(safe-area-inset-bottom,0px));
+  border:1px solid rgba(195,205,226,.42);
+  border-radius:18px;
+  box-shadow:inset 0 0 0 6px rgba(7,20,51,.75),inset 0 0 0 7px rgba(238,243,255,.22),0 0 40px rgba(4,11,29,.65);
+  pointer-events:none;
+}
+.cover-frame .cn{width:54px;height:54px;opacity:.9}
+.cover-inner{
+  position:relative;
+  z-index:2;
+  max-width:460px;
+  width:100%;
+  text-align:center;
+  padding:28px 18px;
+}
+.crest-wrap{
+  position:relative;
+  width:116px;
+  height:116px;
+  margin:0 auto 24px;
+  display:grid;
+  place-items:center;
+}
+.crest-ring{
+  position:absolute;
+  inset:0;
+  border-radius:50%;
+  background:conic-gradient(from 0deg,rgba(255,255,255,.85),rgba(141,154,182,.2),rgba(238,243,255,.9),rgba(126,140,168,.2),rgba(255,255,255,.85));
+  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 2px),#000 calc(100% - 1px));
+  mask:radial-gradient(farthest-side,transparent calc(100% - 2px),#000 calc(100% - 1px));
+}
+.crest-ring.inner{
+  inset:9px;
+  opacity:.6;
+  background:conic-gradient(from 180deg,rgba(238,243,255,.75),rgba(141,154,182,.12),rgba(255,255,255,.8),rgba(126,140,168,.15));
+}
+body:not(.calm) .crest-ring{animation:spinSlow 18s linear infinite}
+body:not(.calm) .crest-ring.inner{animation:spinSlowRev 24s linear infinite}
+@keyframes spinSlow{to{transform:rotate(360deg)}}
+@keyframes spinSlowRev{to{transform:rotate(-360deg)}}
+.crest-core{
+  width:88px;
+  height:88px;
+  border-radius:50%;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  background:radial-gradient(circle at 35% 25%,rgba(28,62,135,.9),rgba(5,14,36,.96));
+  box-shadow:inset 0 0 18px rgba(169,197,255,.22),0 10px 26px rgba(0,0,0,.45);
+}
+.crest-monogram{
+  font-family:"Cinzel Decorative",serif;
+  font-weight:700;
+  font-size:1.1rem;
+  letter-spacing:.08em;
+  line-height:1.1;
+}
+.crest-num{
+  font-family:"Cinzel",serif;
+  font-size:.78rem;
+  letter-spacing:.26em;
+  color:var(--silver-2);
+  margin-top:2px;
+  text-indent:.26em;
+}
+.cover-kicker{
+  margin:0 0 10px;
+  font-family:"Cinzel",serif;
+  font-size:.82rem;
+  font-weight:600;
+  letter-spacing:.34em;
+  text-indent:.34em;
+  color:var(--silver-2);
+  text-transform:uppercase;
+}
+.cover-name{
+  margin:0;
+  font-family:"Cinzel Decorative",serif;
+  font-weight:700;
+  font-size:clamp(2.2rem,10.5vw,3.35rem);
+  line-height:1.08;
+  filter:drop-shadow(0 4px 14px rgba(4,10,28,.85));
+}
+.cover-name span{display:block}
+.cover-sub{
+  margin:14px 0 0;
+  font-style:italic;
+  font-size:1.35rem;
+  color:var(--silver-3);
+  opacity:.92;
+}
+
+/* Luxury Foil CTA Button */
+.cta-foil{
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  overflow:hidden;
+  border:0;
+  border-radius:999px;
+  padding:15px 38px;
+  font-family:"Cinzel",serif;
+  font-size:.95rem;
+  font-weight:700;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--navy-deep);
+  background:linear-gradient(180deg,#ffffff 0%,#e5ecf9 42%,#bac6de 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.95),
+    inset 0 -2px 0 rgba(102,118,150,.45),
+    0 12px 34px rgba(143,180,255,.32),
+    0 4px 12px rgba(0,0,0,.45);
+  cursor:pointer;
+  text-decoration:none;
+  transition:transform .28s var(--ease-lux),box-shadow .28s var(--ease-lux);
+}
+.cta-foil::after{
+  content:"";
+  position:absolute;
+  top:-40%;
+  left:-65%;
+  width:46%;
+  height:180%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.85),transparent);
+  transform:skewX(-24deg);
+  pointer-events:none;
+}
+body:not(.calm) .cta-foil::after{animation:btnSweep 4.2s ease-in-out infinite}
+@keyframes btnSweep{
+  0%,55%{left:-65%}
+  82%,100%{left:140%}
+}
+.cta-foil:hover{
+  transform:translateY(-2px);
+  box-shadow:inset 0 1px 0 #fff,0 16px 40px rgba(169,197,255,.48),0 6px 16px rgba(0,0,0,.5);
+}
+.cta-foil:active{transform:translateY(0) scale(.98)}
+.cover-cta{margin-top:34px}
+body:not(.calm) .cover-cta{animation:ctaPulse 2.8s ease-in-out infinite}
+@keyframes ctaPulse{
+  0%,100%{box-shadow:inset 0 1px 0 #fff,0 12px 34px rgba(143,180,255,.3),0 4px 12px rgba(0,0,0,.45)}
+  50%{box-shadow:inset 0 1px 0 #fff,0 14px 46px rgba(169,197,255,.55),0 6px 16px rgba(0,0,0,.5)}
+}
+
+/* ======================== MAIN LAYOUT ======================== */
+main{
+  position:relative;
+  z-index:2;
+  max-width:560px;
+  margin:0 auto;
+  padding:calc(28px + env(safe-area-inset-top,0px)) 20px 36px;
+}
+
+/* ======================== HERO CARD (DIGITAL TWIN) ======================== */
+.hero-stage{
+  position:relative;
+  margin:8px 0 34px;
+  padding:10px 8px 14px;
+  perspective:1100px;
+}
+/* Tilted silver glitter backing card behind the navy card */
+.backing-card{
+  position:absolute;
+  inset:12px 10px 14px 10px;
+  border-radius:24px;
+  transform:rotate(2.3deg) translate(5px,-3px);
+  background-color:#cfd7e7;
+  background-image:
+    radial-gradient(circle at 18% 22%,rgba(255,255,255,.95) 0 1.2px,transparent 1.6px),
+    radial-gradient(circle at 72% 14%,rgba(255,255,255,.9) 0 1px,transparent 1.4px),
+    radial-gradient(circle at 43% 68%,rgba(104,118,148,.75) 0 1.1px,transparent 1.5px),
+    radial-gradient(circle at 86% 78%,rgba(255,255,255,.9) 0 1.2px,transparent 1.6px),
+    radial-gradient(circle at 28% 88%,rgba(116,130,160,.7) 0 1px,transparent 1.5px),
+    linear-gradient(135deg,#eef3ff 0%,#aebad3 22%,#ffffff 45%,#9aa7c2 68%,#f5f8ff 86%,#909eb9 100%);
+  background-size:18px 18px,22px 22px,16px 16px,20px 20px,24px 24px,100% 100%;
+  box-shadow:
+    inset 0 0 0 1px rgba(255,255,255,.8),
+    0 22px 54px rgba(2,6,18,.72);
+  pointer-events:none;
+  transition:transform .55s var(--ease-lux);
+}
+.hero-card{
+  position:relative;
+  border-radius:var(--radius-card);
+  padding:46px 26px 40px;
+  text-align:center;
+  overflow:hidden;
+  background:
+    radial-gradient(95% 55% at 50% 0%,rgba(45,86,174,.45) 0%,rgba(11,30,75,.95) 55%,var(--navy) 100%);
+  border:1px solid rgba(215,224,244,.38);
+  box-shadow:
+    inset 0 0 0 1px rgba(255,255,255,.12),
+    0 26px 64px rgba(2,7,20,.78);
+  transform-style:preserve-3d;
+  transition:transform .22s ease-out;
+  will-change:transform;
+}
+/* Specular glare driven by pointer tilt */
+.hero-glare{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  z-index:4;
+  opacity:0;
+  background:radial-gradient(circle at var(--gx,50%) var(--gy,25%),rgba(255,255,255,.16),transparent 54%);
+  transition:opacity .35s ease;
+}
+.hero-card:hover .hero-glare{opacity:1}
+body.calm .hero-glare{display:none}
+
+/* Top silver glitter waterfall canvas */
+#glitter{
+  position:absolute;
+  top:0;left:0;
+  width:100%;
+  height:48%;
+  pointer-events:none;
+  z-index:1;
+}
+
+/* Perimeter ornate silver filigree frame */
+.hero-perimeter{
+  position:absolute;
+  inset:12px;
+  pointer-events:none;
+  z-index:3;
+  color:var(--silver-2);
+}
+.cn{
+  position:absolute;
+  width:56px;
+  height:56px;
+  color:var(--silver-2);
+  filter:drop-shadow(0 1px 2px rgba(4,10,28,.85));
+}
+.cn.tl{top:0;left:0}
+.cn.tr{top:0;right:0;transform:scaleX(-1)}
+.cn.bl{bottom:0;left:0;transform:scaleY(-1)}
+.cn.br{bottom:0;right:0;transform:scale(-1)}
+
+.edge-h{
+  position:absolute;
+  left:54px;
+  right:54px;
+  height:18px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+}
+.edge-h.top{top:0}
+.edge-h.bot{bottom:0}
+.edge-line{
+  flex:1;
+  height:1px;
+  background:linear-gradient(90deg,transparent,rgba(218,226,242,.85) 20%,rgba(255,255,255,.95) 50%,rgba(218,226,242,.85) 80%,transparent);
+  position:relative;
+}
+.edge-line::before,.edge-line::after{
+  content:"";
+  position:absolute;
+  top:50%;
+  width:4px;
+  height:4px;
+  border-radius:50%;
+  background:var(--silver-3);
+  transform:translateY(-50%);
+  box-shadow:0 0 6px rgba(255,255,255,.65);
+}
+.edge-line::before{left:6px}
+.edge-line::after{right:6px}
+.edge-star{width:18px;height:18px;flex:0 0 auto;color:var(--silver-3)}
+
+.edge-v{
+  position:absolute;
+  top:64px;
+  bottom:64px;
+  width:18px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:space-between;
+}
+.edge-v.left{left:0}
+.edge-v.right{right:0;transform:scaleX(-1)}
+.edge-vline{
+  flex:1;
+  width:1px;
+  margin:6px 0;
+  background:linear-gradient(180deg,transparent,rgba(218,226,242,.75) 25%,rgba(255,255,255,.9) 50%,rgba(218,226,242,.75) 75%,transparent);
+}
+.edge-vscroll{width:16px;height:68px;flex:0 0 auto;color:var(--silver-2)}
+
+/* Stroke draw-in animation for filigree SVGs */
+.hero-perimeter .draw{
+  stroke-dasharray:260;
+  stroke-dashoffset:260;
+  transition:stroke-dashoffset 1.6s var(--ease-lux);
+}
+body.opened .hero-perimeter .draw,
+body.calm .hero-perimeter .draw{
+  stroke-dashoffset:0;
+}
+
+/* Hero inner content */
+.hero-content{
+  position:relative;
+  z-index:5;
+  padding:8px 8px 0;
+}
+.crest-orn{
+  display:block;
+  width:min(176px,60%);
+  height:26px;
+  margin:0 auto;
+  color:var(--silver-3);
+  filter:drop-shadow(0 2px 6px rgba(4,10,28,.95));
+}
+.crest-orn.flip{transform:scaleY(-1);margin-top:6px}
+
+/* Navy halo behind name so metallic silver is razor-sharp over top glitter */
+.name-lockup{
+  position:relative;
+  padding:10px 4px 6px;
+  margin:4px auto;
+}
+.name-lockup::before{
+  content:"";
+  position:absolute;
+  inset:-10px 4px;
+  background:radial-gradient(ellipse 84% 72% at 50% 50%,rgba(5,14,38,.78) 0%,rgba(7,20,51,.46) 54%,transparent 82%);
+  pointer-events:none;
+  z-index:-1;
+}
+.hero-name{
+  margin:0;
+  font-family:"Cinzel Decorative",serif;
+  font-weight:900;
+  font-size:clamp(2.1rem,9.4vw,3.15rem);
+  line-height:1.05;
+  letter-spacing:.025em;
+  text-transform:uppercase;
+  filter:
+    drop-shadow(0 2px 1px rgba(4,10,28,.98))
+    drop-shadow(0 5px 14px rgba(4,10,28,.92))
+    drop-shadow(0 0 22px rgba(4,10,28,.72));
+}
+.hero-name span{display:block}
+.hero-name .ln2{margin-top:2px}
+.spark-side{
+  position:absolute;
+  width:16px;
+  height:16px;
+  color:#ffffff;
+  filter:drop-shadow(0 0 6px rgba(169,197,255,.9));
+  pointer-events:none;
+}
+.spark-side.s1{left:8%;bottom:24%}
+.spark-side.s2{right:9%;top:38%;width:14px;height:14px}
+
+.hero-subtitle{
+  margin:22px 0 10px;
+  font-family:"Cinzel",serif;
+  font-weight:600;
+  font-size:clamp(.95rem,3.6vw,1.18rem);
+  letter-spacing:.22em;
+  text-indent:.22em;
+  color:var(--silver-3);
+  text-transform:uppercase;
+  text-shadow:0 2px 10px rgba(4,10,28,.85);
+}
+
+/* Signature horizontal centerpiece: MEUS | 15 | ANOS */
+.centerpiece{
+  display:grid;
+  grid-template-columns:1fr auto 1fr;
+  align-items:center;
+  gap:clamp(8px,3vw,18px);
+  margin:4px auto 12px;
+  max-width:440px;
+}
+.cp-wing{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:6px;
+  min-width:0;
+}
+.cp-rule{
+  width:100%;
+  height:14px;
+  color:var(--silver-2);
+}
+.cp-rule.flip{transform:scaleY(-1)}
+.cp-wing.right .cp-rule{transform:scaleX(-1)}
+.cp-wing.right .cp-rule.flip{transform:scale(-1)}
+.cp-word{
+  font-family:"Cinzel",serif;
+  font-weight:600;
+  font-size:clamp(.92rem,3.6vw,1.25rem);
+  letter-spacing:.2em;
+  text-indent:.2em;
+  color:var(--silver-3);
+  text-transform:uppercase;
+  white-space:nowrap;
+}
+.cp-num{
+  margin:0;
+  font-family:"Cinzel Decorative",serif;
+  font-weight:900;
+  font-size:clamp(4.8rem,22vw,7.4rem);
+  line-height:.88;
+  letter-spacing:-.02em;
+  filter:
+    drop-shadow(0 3px 2px rgba(4,10,28,.95))
+    drop-shadow(0 0 24px rgba(169,197,255,.4));
+}
+
+.hero-tagline{
+  margin:10px auto 0;
+  font-family:"Cormorant Garamond",Georgia,serif;
+  font-style:italic;
+  font-weight:500;
+  font-size:clamp(1.22rem,4.3vw,1.46rem);
+  color:var(--silver-3);
+  max-width:30ch;
+}
+
+/* Live Countdown Ribbon */
+.countdown{
+  margin:26px auto 0;
+  padding:14px 12px;
+  border-radius:16px;
+  background:rgba(4,11,29,.52);
+  border:1px solid rgba(195,205,226,.24);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08);
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:8px;
+}
+.cd-cell{
+  position:relative;
+  padding:2px 4px;
+}
+.cd-cell+.cd-cell::before{
+  content:"";
+  position:absolute;
+  left:-4px;
+  top:18%;
+  bottom:18%;
+  width:1px;
+  background:linear-gradient(180deg,transparent,rgba(195,205,226,.28),transparent);
+}
+.cd-val{
+  display:block;
+  font-family:"Cinzel",serif;
+  font-weight:700;
+  font-size:clamp(1.25rem,4.8vw,1.65rem);
+  line-height:1.1;
+  font-variant-numeric:tabular-nums;
+}
+.cd-lbl{
+  display:block;
+  margin-top:3px;
+  font-family:"Plus Jakarta Sans",system-ui,sans-serif;
+  font-size:.66rem;
+  font-weight:500;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+.cd-done{
+  grid-column:1 / -1;
+  font-family:"Cinzel",serif;
+  font-size:1rem;
+  letter-spacing:.12em;
+  color:var(--silver-3);
+  padding:4px 0;
+}
+
+/* ======================== SECONDARY LUXURY CARDS ======================== */
+.card{
+  position:relative;
+  border-radius:var(--radius-card);
+  margin:0 0 28px;
+  padding:38px 24px 34px;
+  text-align:center;
+  background:linear-gradient(180deg,rgba(14,35,84,.76) 0%,rgba(7,20,51,.88) 100%);
+  border:1px solid rgba(205,216,238,.32);
+  box-shadow:
+    inset 0 0 0 5px rgba(7,20,51,.55),
+    inset 0 0 0 6px rgba(213,222,240,.18),
+    0 22px 54px rgba(2,7,20,.65);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+}
+.card .card-corners{
+  position:absolute;
+  inset:10px;
+  pointer-events:none;
+}
+.card .cn{width:42px;height:42px;opacity:.82}
+
+.sec-eyebrow{
+  margin:0 0 6px;
+  font-family:"Plus Jakarta Sans",system-ui,sans-serif;
+  font-size:.72rem;
+  font-weight:600;
+  letter-spacing:.24em;
+  text-transform:uppercase;
+  color:var(--glow);
+}
+.card h2{
+  margin:0 0 22px;
+  font-family:"Cinzel Decorative",serif;
+  font-weight:700;
+  font-size:clamp(1.38rem,5vw,1.7rem);
+  letter-spacing:.04em;
+}
+
+/* Details rows */
+.det-list{
+  margin:0;
+  padding:0;
+  list-style:none;
+  display:grid;
+  gap:14px;
+  text-align:left;
+}
+.det-item{
+  display:grid;
+  grid-template-columns:42px 1fr;
+  gap:14px;
+  align-items:start;
+  padding:14px 16px;
+  border-radius:14px;
+  background:rgba(4,11,29,.44);
+  border:1px solid rgba(195,205,226,.16);
+}
+.det-item.dress{
+  background:linear-gradient(135deg,rgba(24,55,122,.42),rgba(4,11,29,.58));
+  border-color:rgba(169,197,255,.32);
+}
+.det-ico{
+  width:42px;
+  height:42px;
+  border-radius:11px;
+  display:grid;
+  place-items:center;
+  background:rgba(169,197,255,.1);
+  border:1px solid rgba(195,205,226,.24);
+  color:var(--silver-3);
+}
+.det-ico svg{width:20px;height:20px}
+.det-k{
+  display:block;
+  font-family:"Plus Jakarta Sans",system-ui,sans-serif;
+  font-size:.72rem;
+  font-weight:600;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin-bottom:2px;
+}
+.det-v{
+  display:block;
+  font-size:1.34rem;
+  font-weight:600;
+  line-height:1.25;
+  color:var(--ink);
+}
+.det-sub{
+  display:block;
+  margin-top:4px;
+  font-family:"Plus Jakarta Sans",system-ui,sans-serif;
+  font-size:.82rem;
+  line-height:1.45;
+  color:var(--silver-2);
+}
+
+/* Concierge action bar */
+.actions{
+  margin-top:22px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+.actions .cta-foil{
+  grid-column:1 / -1;
+  width:100%;
+  padding:13px 20px;
+  font-size:.84rem;
+}
+.btn-ghost{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  padding:11px 12px;
+  border-radius:999px;
+  border:1px solid rgba(195,205,226,.34);
+  background:rgba(4,11,29,.45);
+  color:var(--silver-3);
+  font-family:"Plus Jakarta Sans",system-ui,sans-serif;
+  font-size:.8rem;
+  font-weight:500;
+  cursor:pointer;
+  text-decoration:none;
+  transition:background .22s ease,border-color .22s ease,transform .2s ease;
+}
+.btn-ghost svg{width:16px;height:16px;flex:0 0 auto}
+.btn-ghost:hover{
+  background:rgba(169,197,255,.14);
+  border-color:rgba(238,243,255,.6);
+  transform:translateY(-1px);
+}
+.btn-ghost:active{transform:scale(.98)}
+.btn-ghost.ok{
+  border-color:rgba(130,235,190,.65);
+  color:#c8ffe7;
+  background:rgba(22,82,62,.38);
+}
+
+/* ======================== RSVP FORM ======================== */
+.rsvp-deadline{
+  display:inline-block;
+  margin:-10px 0 18px;
+  padding:5px 14px;
+  border-radius:999px;
+  font-family:"Plus Jakarta Sans",system-ui,sans-serif;
+  font-size:.78rem;
+  color:var(--silver-3);
+  background:rgba(169,197,255,.1);
+  border:1px solid rgba(169,197,255,.28);
+}
+form{text-align:left}
+.field-lbl,legend{
+  display:block;
+  margin:16px 0 7px;
+  padding:0;
+  font-family:"Plus Jakarta Sans",system-ui,sans-serif;
+  font-size:.8rem;
+  font-weight:600;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--silver-2);
+}
+fieldset{border:0;margin:0;padding:0}
+input[type=text],textarea{
+  width:100%;
+  font-family:"Plus Jakarta Sans",system-ui,sans-serif;
+  font-size:.96rem;
+  color:var(--ink);
+  background:rgba(4,11,29,.62);
+  border:1px solid rgba(195,205,226,.3);
+  border-radius:12px;
+  padding:13px 14px;
+  transition:border-color .22s ease,box-shadow .22s ease;
+}
+input[type=text]::placeholder,textarea::placeholder{color:rgba(174,186,212,.58)}
+input[type=text]:focus,textarea:focus{
+  outline:none;
+  border-color:var(--glow);
+  box-shadow:0 0 0 3px rgba(169,197,255,.2);
+}
+textarea{resize:vertical;min-height:76px}
+
+.pick{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+.pick input{position:absolute;opacity:0;pointer-events:none}
+.pick label{
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  margin:0;
+  text-align:center;
+  font-family:"Plus Jakarta Sans",system-ui,sans-serif;
+  font-size:.88rem;
+  font-weight:600;
+  color:var(--silver-3);
+  background:rgba(4,11,29,.48);
+  border:1px solid rgba(195,205,226,.3);
+  border-radius:12px;
+  padding:13px 10px;
+  cursor:pointer;
+  transition:all .24s var(--ease-lux);
+}
+.pick label:hover{border-color:rgba(238,243,255,.55)}
+.pick input:checked+label{
+  background:linear-gradient(180deg,#ffffff 0%,#e5ecf9 45%,#bcc7df 100%);
+  color:var(--navy-deep);
+  border-color:#ffffff;
+  box-shadow:0 8px 24px rgba(169,197,255,.28);
+}
+.pick input:focus-visible+label{outline:2px solid var(--glow);outline-offset:3px}
+
+/* Smooth accordion for companions + message */
+.acc{
+  display:grid;
+  grid-template-rows:0fr;
+  opacity:0;
+  transition:grid-template-rows .38s var(--ease-lux),opacity .3s ease;
+}
+.acc.open{
+  grid-template-rows:1fr;
+  opacity:1;
+}
+.acc-inner{overflow:hidden}
+
+.stepper-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:10px 14px;
+  border-radius:12px;
+  background:rgba(4,11,29,.52);
+  border:1px solid rgba(195,205,226,.24);
+}
+.stepper-hint{
+  font-family:"Plus Jakarta Sans",system-ui,sans-serif;
+  font-size:.84rem;
+  color:var(--silver-2);
+}
+.stepper{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+}
+.step-btn{
+  width:34px;
+  height:34px;
+  border-radius:50%;
+  border:1px solid rgba(195,205,226,.42);
+  background:rgba(169,197,255,.12);
+  color:var(--silver-3);
+  font-size:1.15rem;
+  line-height:1;
+  cursor:pointer;
+  display:grid;
+  place-items:center;
+  transition:background .2s ease,transform .15s ease;
+}
+.step-btn:hover:not(:disabled){background:rgba(169,197,255,.26)}
+.step-btn:active:not(:disabled){transform:scale(.94)}
+.step-btn:disabled{opacity:.35;cursor:not-allowed}
+.step-val{
+  min-width:24px;
+  text-align:center;
+  font-family:"Cinzel",serif;
+  font-weight:700;
+  font-size:1.1rem;
+  font-variant-numeric:tabular-nums;
+}
+
+.rsvp-submit{width:100%;margin-top:22px}
+#st{
+  margin:14px 0 0;
+  min-height:1.4em;
+  text-align:center;
+  font-family:"Plus Jakarta Sans",system-ui,sans-serif;
+  font-size:.88rem;
+  font-weight:500;
+}
+#st.bad{color:#ffb6c4}
+#st.good{color:#c8ffe7}
+
+/* Shake on invalid submit */
+@keyframes formShake{
+  0%,100%{transform:translateX(0)}
+  20%,60%{transform:translateX(-6px)}
+  40%,80%{transform:translateX(6px)}
+}
+.shake{animation:formShake .38s ease}
+body.calm .shake{animation:none}
+
+/* Confirmation Receipt */
+.receipt{
+  text-align:center;
+  padding:8px 4px 4px;
+}
+.receipt-badge{
+  width:56px;
+  height:56px;
+  margin:0 auto 14px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  background:linear-gradient(135deg,rgba(255,255,255,.22),rgba(169,197,255,.12));
+  border:1px solid rgba(238,243,255,.5);
+  color:#ffffff;
+  box-shadow:0 0 24px rgba(169,197,255,.32);
+}
+.receipt-badge svg{width:26px;height:26px}
+.receipt h3{
+  margin:0 0 8px;
+  font-family:"Cinzel",serif;
+  font-size:1.28rem;
+  color:var(--silver-3);
+}
+.receipt-summary{
+  margin:0 auto 18px;
+  padding:14px 16px;
+  border-radius:14px;
+  background:rgba(4,11,29,.52);
+  border:1px solid rgba(195,205,226,.22);
+  font-family:"Plus Jakarta Sans",system-ui,sans-serif;
+  font-size:.88rem;
+  line-height:1.55;
+  color:var(--silver-2);
+  text-align:left;
+}
+.receipt-summary strong{color:var(--ink)}
+.receipt-actions{
+  display:grid;
+  gap:10px;
+}
+.receipt-actions .cta-foil{width:100%;padding:13px 20px;font-size:.84rem}
+.link-reset{
+  margin-top:8px;
+  background:none;
+  border:0;
+  color:var(--muted);
+  font-family:"Plus Jakarta Sans",system-ui,sans-serif;
+  font-size:.8rem;
+  text-decoration:underline;
+  cursor:pointer;
+}
+.link-reset:hover{color:var(--silver-3)}
+
+.host-note{
+  margin:18px 0 0;
+  padding:10px 14px;
+  border-radius:12px;
+  border:1px dashed rgba(169,197,255,.35);
+  background:rgba(4,11,29,.4);
+  font-family:"Plus Jakarta Sans",system-ui,sans-serif;
+  font-size:.76rem;
+  line-height:1.45;
+  text-align:left;
+  color:#c9dafc;
+}
+
+/* ======================== FOOTER & FLOATING CONTROLS ======================== */
+footer{
+  position:relative;
+  z-index:2;
+  text-align:center;
+  padding:4px 20px calc(92px + env(safe-area-inset-bottom,0px));
+  font-style:italic;
+  font-size:1.18rem;
+  color:var(--silver-2);
+}
+footer .sig{
+  display:block;
+  margin-top:6px;
+  font-family:"Cinzel",serif;
+  font-style:normal;
+  font-size:.78rem;
+  letter-spacing:.22em;
+  color:var(--muted);
+  text-transform:uppercase;
+}
+
+.dock{
+  position:fixed;
+  right:14px;
+  bottom:calc(14px + env(safe-area-inset-bottom,0px));
+  z-index:40;
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  padding:4px;
+  border-radius:999px;
+  background:rgba(7,20,51,.84);
+  border:1px solid rgba(195,205,226,.34);
+  box-shadow:0 10px 30px rgba(2,6,18,.6);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+}
+.dock-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  border:0;
+  border-radius:999px;
+  padding:7px 12px;
+  background:transparent;
+  color:var(--silver-3);
+  font-family:"Plus Jakarta Sans",system-ui,sans-serif;
+  font-size:.76rem;
+  font-weight:500;
+  cursor:pointer;
+  transition:background .2s ease;
+}
+.dock-btn:hover{background:rgba(169,197,255,.15)}
+.dock-btn svg{width:15px;height:15px}
+.dock-sep{
+  width:1px;
+  height:16px;
+  background:rgba(195,205,226,.22);
+}
+
+/* Toast notification */
+#toast{
+  position:fixed;
+  left:50%;
+  bottom:calc(72px + env(safe-area-inset-bottom,0px));
+  transform:translate(-50%,14px);
+  z-index:50;
+  padding:10px 18px;
+  border-radius:999px;
+  background:rgba(7,20,51,.94);
+  border:1px solid rgba(238,243,255,.45);
+  color:var(--silver-3);
+  font-family:"Plus Jakarta Sans",system-ui,sans-serif;
+  font-size:.82rem;
+  font-weight:500;
+  box-shadow:0 12px 32px rgba(0,0,0,.55);
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .28s ease,transform .28s var(--ease-lux);
+}
+#toast.show{
+  opacity:1;
+  transform:translate(-50%,0);
+}
+
+/* Choreographed scroll reveals */
+.rv{
+  opacity:0;
+  transform:translateY(18px);
+  filter:blur(4px);
+  transition:opacity .85s var(--ease-lux),transform .85s var(--ease-lux),filter .85s var(--ease-lux);
+  transition-delay:var(--d,0s);
+}
+.rv.on{
+  opacity:1;
+  transform:none;
+  filter:none;
+}
+body.calm .rv,
+body.calm #cover,
+body.calm .cta-foil,
+body.calm .acc{
+  transition:none !important;
+  animation:none !important;
+}
+body.calm .rv{opacity:1;transform:none;filter:none}
+
+@media (max-width:420px){
+  main{padding:calc(18px + env(safe-area-inset-top,0px)) 14px 32px}
+  .hero-card{padding:42px 18px 34px}
+  .card{padding:34px 18px 28px}
+  .actions{grid-template-columns:1fr}
+  .pick{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body class="lock">
+
+<!-- Reusable luxury silver SVG symbols -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="sym-corner" viewBox="0 0 60 60">
+    <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <path class="draw" d="M2 50V14C2 7.4 7.4 2 14 2H50" stroke-width="1.6"/>
+      <path class="draw" d="M8 38V14C8 10.7 10.7 8 14 8H38" stroke-width="1"/>
+      <path class="draw" d="M12 12C22 10 27 16 21 22C16 27 10 21 15 16" stroke-width="1.2"/>
+      <path class="draw" d="M18 8C26 8 30 14 26 19M8 18C8 26 14 30 19 26" stroke-width="1"/>
+      <circle cx="54" cy="2" r="1.7" fill="currentColor" stroke="none"/>
+      <circle cx="2" cy="54" r="1.7" fill="currentColor" stroke="none"/>
+      <path d="M10 10l2.2-5.5L14.4 10l5.5 2.2-5.5 2.2L12.2 20 10 14.4 4.5 12.2z" fill="currentColor" stroke="none" opacity=".9"/>
+    </g>
+  </symbol>
+
+  <symbol id="sym-star" viewBox="0 0 24 24">
+    <path d="M12 1l2.5 8.5L23 12l-8.5 2.5L12 23l-2.5-8.5L1 12l8.5-2.5z" fill="currentColor"/>
+  </symbol>
+
+  <symbol id="sym-vscroll" viewBox="0 0 20 72">
+    <g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round">
+      <path class="draw" d="M10 4v64"/>
+      <path class="draw" d="M10 14c-7 2-8 10-2 13 5 2 8-3 4-7"/>
+      <path class="draw" d="M10 58c-7-2-8-10-2-13 5-2 8 3 4 7"/>
+      <path d="M10 30l2.4 4.6L17 36l-4.6 1.4L10 42l-2.4-4.6L3 36l4.6-1.4z" fill="currentColor" stroke="none"/>
+    </g>
+  </symbol>
+
+  <symbol id="sym-crest" viewBox="0 0 200 32">
+    <g fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round">
+      <path class="draw" d="M100 22C82 22 72 6 54 11C42 14 40 24 49 25C57 26 60 18 54 16"/>
+      <path class="draw" d="M100 22C118 22 128 6 146 11C158 14 160 24 151 25C143 26 140 18 146 16"/>
+      <path class="draw" d="M100 18C94 9 86 5 80 10C75 14 80 20 86 17"/>
+      <path class="draw" d="M100 18C106 9 114 5 120 10C125 14 120 20 114 17"/>
+      <path class="draw" d="M16 20H40M160 20H184"/>
+      <circle cx="10" cy="20" r="1.8" fill="currentColor" stroke="none"/>
+      <circle cx="190" cy="20" r="1.8" fill="currentColor" stroke="none"/>
+      <path d="M100 3l3.2 7.8L111 14l-7.8 3.2L100 25l-3.2-7.8L89 14l7.8-3.2z" fill="currentColor" stroke="none"/>
+    </g>
+  </symbol>
+
+  <symbol id="sym-wingrule" viewBox="0 0 120 16">
+    <g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round">
+      <path class="draw" d="M6 10H98"/>
+      <path class="draw" d="M98 10C105 10 112 5 110 2C108 0 102 3 105 7"/>
+      <path class="draw" d="M74 10C80 5 88 5 92 10"/>
+      <circle cx="4" cy="10" r="1.6" fill="currentColor" stroke="none"/>
+    </g>
+  </symbol>
+</svg>
+
+<div id="scrollBar" aria-hidden="true"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<!-- ======================== COVER ======================== -->
+<section id="cover" aria-label="Abertura do convite">
+  <div class="cover-frame" aria-hidden="true">
+    <svg class="cn tl"><use href="#sym-corner"/></svg>
+    <svg class="cn tr"><use href="#sym-corner"/></svg>
+    <svg class="cn bl"><use href="#sym-corner"/></svg>
+    <svg class="cn br"><use href="#sym-corner"/></svg>
+  </div>
+
+  <div class="cover-inner">
+    <div class="crest-wrap" aria-hidden="true">
+      <div class="crest-ring"></div>
+      <div class="crest-ring inner"></div>
+      <div class="crest-core">
+        <span class="crest-monogram foil">ME</span>
+        <span class="crest-num">15</span>
+      </div>
+    </div>
+
+    <p class="cover-kicker">Convite de 15 Anos</p>
+    <h1 class="cover-name foil">
+      <span>Marilhya</span>
+      <span>Eduarda</span>
+    </h1>
+    <p class="cover-sub">Você é meu convidado especial</p>
+
+    <button class="cta-foil cover-cta" id="openBtn" type="button">
+      <span>Abrir Convite</span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+    </button>
+  </div>
+</section>
+
+<!-- ======================== MAIN INVITATION ======================== -->
+<main id="inv" tabindex="-1">
+
+  <!-- 1. HERO CARD (DIGITAL TWIN OF ORIGINAL ARTWORK) -->
+  <section class="hero-stage" aria-labelledby="heroName">
+    <div class="backing-card" aria-hidden="true"></div>
+
+    <article class="hero-card" id="heroCard">
+      <canvas id="glitter" aria-hidden="true"></canvas>
+      <div class="hero-glare" id="heroGlare" aria-hidden="true"></div>
+
+      <!-- Full-perimeter silver filigree frame -->
+      <div class="hero-perimeter" aria-hidden="true">
+        <svg class="cn tl"><use href="#sym-corner"/></svg>
+        <svg class="cn tr"><use href="#sym-corner"/></svg>
+        <svg class="cn bl"><use href="#sym-corner"/></svg>
+        <svg class="cn br"><use href="#sym-corner"/></svg>
+
+        <div class="edge-h top">
+          <span class="edge-line"></span>
+          <svg class="edge-star"><use href="#sym-star"/></svg>
+          <span class="edge-line"></span>
+        </div>
+        <div class="edge-h bot">
+          <span class="edge-line"></span>
+          <svg class="edge-star"><use href="#sym-star"/></svg>
+          <span class="edge-line"></span>
+        </div>
+
+        <div class="edge-v left">
+          <svg class="edge-vscroll"><use href="#sym-vscroll"/></svg>
+          <span class="edge-vline"></span>
+          <svg class="edge-vscroll"><use href="#sym-vscroll"/></svg>
+        </div>
+        <div class="edge-v right">
+          <svg class="edge-vscroll"><use href="#sym-vscroll"/></svg>
+          <span class="edge-vline"></span>
+          <svg class="edge-vscroll"><use href="#sym-vscroll"/></svg>
+        </div>
+      </div>
+
+      <div class="hero-content">
+        <svg class="crest-orn rv" aria-hidden="true"><use href="#sym-crest"/></svg>
+
+        <div class="name-lockup rv" style="--d:.12s">
+          <svg class="spark-side s1" aria-hidden="true"><use href="#sym-star"/></svg>
+          <svg class="spark-side s2" aria-hidden="true"><use href="#sym-star"/></svg>
+          <h2 id="heroName" class="hero-name foil">
+            <span>Marilhya</span>
+            <span class="ln2">Eduarda</span>
+          </h2>
+        </div>
+
+        <svg class="crest-orn flip rv" style="--d:.2s" aria-hidden="true"><use href="#sym-crest"/></svg>
+
+        <p class="hero-subtitle rv" style="--d:.28s">Convite de 15 Anos</p>
+
+        <!-- Horizontal centerpiece: MEUS | 15 | ANOS -->
+        <div class="centerpiece rv" style="--d:.36s" aria-label="Meus 15 Anos">
+          <div class="cp-wing left" aria-hidden="true">
+            <svg class="cp-rule"><use href="#sym-wingrule"/></svg>
+            <span class="cp-word">Meus</span>
+            <svg class="cp-rule flip"><use href="#sym-wingrule"/></svg>
+          </div>
+
+          <p class="cp-num foil" aria-hidden="true">15</p>
+
+          <div class="cp-wing right" aria-hidden="true">
+            <svg class="cp-rule"><use href="#sym-wingrule"/></svg>
+            <span class="cp-word">Anos</span>
+            <svg class="cp-rule flip"><use href="#sym-wingrule"/></svg>
+          </div>
+        </div>
+
+        <p class="hero-tagline rv" style="--d:.46s">Vem celebrar comigo esta data inesquecível!</p>
+
+        <!-- Live Countdown -->
+        <div class="countdown rv" style="--d:.56s" id="countdown" aria-live="off" aria-label="Contagem regressiva para a festa">
+          <div class="cd-cell"><span class="cd-val foil" id="cdD">--</span><span class="cd-lbl">Dias</span></div>
+          <div class="cd-cell"><span class="cd-val foil" id="cdH">--</span><span class="cd-lbl">Horas</span></div>
+          <div class="cd-cell"><span class="cd-val foil" id="cdM">--</span><span class="cd-lbl">Min</span></div>
+          <div class="cd-cell"><span class="cd-val foil" id="cdS">--</span><span class="cd-lbl">Seg</span></div>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- 2. EVENT DETAILS & GUEST CONCIERGE CARD -->
+  <section class="card" id="detalhes" aria-labelledby="hInfo">
+    <div class="card-corners" aria-hidden="true">
+      <svg class="cn tl"><use href="#sym-corner"/></svg>
+      <svg class="cn tr"><use href="#sym-corner"/></svg>
+      <svg class="cn bl"><use href="#sym-corner"/></svg>
+      <svg class="cn br"><use href="#sym-corner"/></svg>
+    </div>
+
+    <p class="sec-eyebrow rv">Programação &amp; Local</p>
+    <h2 id="hInfo" class="foil rv" style="--d:.08s">Detalhes da Festa</h2>
+
+    <ul class="det-list">
+      <li class="det-item rv" style="--d:.14s">
+        <span class="det-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        </span>
+        <div>
+          <span class="det-k">Data</span>
+          <span class="det-v">Sexta-feira, 29 de janeiro de 2027</span>
+        </div>
+      </li>
+
+      <li class="det-item rv" style="--d:.2s">
+        <span class="det-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+        </span>
+        <div>
+          <span class="det-k">Horário</span>
+          <span class="det-v">A partir das 19h</span>
+        </div>
+      </li>
+
+      <li class="det-item rv" style="--d:.26s">
+        <span class="det-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.8-6.5-11a6.5 6.5 0 1 1 13 0c0 5.2-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg>
+        </span>
+        <div>
+          <span class="det-k">Local</span>
+          <span class="det-v">Buffet DF</span>
+          <span class="det-sub">Praça Comandante Eduardo de Oliveira, 158/160 — Parque Edu Chaves, São Paulo — SP, 02233-060</span>
+        </div>
+      </li>
+
+      <li class="det-item dress rv" style="--d:.32s">
+        <span class="det-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l3 6-9 12L3 9l3-6z"/><path d="M3 9h18M9 3l3 6 3-6"/></svg>
+        </span>
+        <div>
+          <span class="det-k">Dress Code</span>
+          <span class="det-v">Esporte Fino / Gala</span>
+          <span class="det-sub">Traje elegante para uma noite de gala</span>
+        </div>
+      </li>
+    </ul>
+
+    <div class="actions rv" style="--d:.38s">
+      <a class="cta-foil" id="mapsBtn" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.8-6.5-11a6.5 6.5 0 1 1 13 0c0 5.2-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.2"/></svg>
+        <span>Abrir no Google Maps</span>
+      </a>
+      <button class="btn-ghost" id="icsBtn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18M12 14v4M10 16h4"/></svg>
+        <span>Adicionar à Agenda</span>
+      </button>
+      <button class="btn-ghost" id="copyAddrBtn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        <span>Copiar Endereço</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- 3. INTERACTIVE RSVP CARD -->
+  <section class="card" id="rsvpCard" aria-labelledby="hRsvp">
+    <div class="card-corners" aria-hidden="true">
+      <svg class="cn tl"><use href="#sym-corner"/></svg>
+      <svg class="cn tr"><use href="#sym-corner"/></svg>
+      <svg class="cn bl"><use href="#sym-corner"/></svg>
+      <svg class="cn br"><use href="#sym-corner"/></svg>
+    </div>
+
+    <p class="sec-eyebrow rv">R.S.V.P.</p>
+    <h2 id="hRsvp" class="foil rv" style="--d:.08s">Confirme sua Presença</h2>
+    <p class="rsvp-deadline rv" id="deadlineBadge" hidden></p>
+
+    <form id="rsvpForm" class="rv" style="--d:.16s" novalidate>
+      <label class="field-lbl" for="nome">Seu nome completo</label>
+      <input type="text" id="nome" autocomplete="name" placeholder="Ex.: Maria Clara Oliveira" maxlength="90">
+
+      <fieldset>
+        <legend>Você vai comparecer?</legend>
+        <div class="pick">
+          <input type="radio" name="presenca" id="optSim" value="sim">
+          <label for="optSim">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+            <span>Sim, estarei lá!</span>
+          </label>
+
+          <input type="radio" name="presenca" id="optNao" value="nao">
+          <label for="optNao">
+            <span>Não poderei comparecer</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <div class="acc" id="accExtra">
+        <div class="acc-inner">
+          <label class="field-lbl" id="lblAcomp">Acompanhantes</label>
+          <div class="stepper-row" role="group" aria-labelledby="lblAcomp">
+            <span class="stepper-hint">Quantas pessoas irão com você?</span>
+            <div class="stepper">
+              <button class="step-btn" id="stepMinus" type="button" aria-label="Diminuir acompanhantes">−</button>
+              <span class="step-val" id="stepVal" aria-live="polite">0</span>
+              <button class="step-btn" id="stepPlus" type="button" aria-label="Aumentar acompanhantes">+</button>
+            </div>
+          </div>
+
+          <label class="field-lbl" for="recado">Deixe um recado para Marilhya (opcional)</label>
+          <textarea id="recado" placeholder="Escreva uma mensagem especial de carinho..." maxlength="260"></textarea>
+        </div>
+      </div>
+
+      <button class="cta-foil rsvp-submit" type="submit">Confirmar Presença</button>
+      <p id="st" role="status"></p>
+    </form>
+
+    <!-- Confirmation Receipt -->
+    <div class="receipt" id="rsvpReceipt" hidden>
+      <div class="receipt-badge" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+      </div>
+      <h3 id="receiptTitle">Presença registrada!</h3>
+      <div class="receipt-summary" id="receiptSummary"></div>
+      <div class="receipt-actions" id="receiptActions"></div>
+      <button class="link-reset" id="editRsvpBtn" type="button">Alterar resposta</button>
+    </div>
+
+    <p class="host-note" id="hostNote">
+      <strong>Nota aos anfitriões:</strong> para envio direto pelo WhatsApp, preencha <code>CONFIG.whatsapp</code> (ou <code>CONFIG.endpoint</code>) no início do <code>&lt;script&gt;</code>. Enquanto não configurado, os convidados podem copiar a mensagem pronta com um clique.
+    </p>
+  </section>
+
+</main>
+
+<footer>
+  Sua presença vai fazer esta noite brilhar ainda mais.
+  <span class="sig">Marilhya Eduarda · 15 Anos</span>
+</footer>
+
+<!-- Floating Accessibility & Audio Dock -->
+<div class="dock" role="region" aria-label="Controles de experiência">
+  <button class="dock-btn" id="soundBtn" type="button" aria-pressed="true" aria-label="Silenciar som ambiente">
+    <svg id="soundIcoOn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+    <svg id="soundIcoOff" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+    <span id="soundLbl">Som</span>
+  </button>
+  <span class="dock-sep" aria-hidden="true"></span>
+  <button class="dock-btn" id="motionBtn" type="button" aria-pressed="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg>
+    <span id="motionLbl">Reduzir animações</span>
+  </button>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+// ===== CONFIGURAÇÃO DO CONVITE (edite antes de publicar) =====
+var CONFIG = {
+  whatsapp: "",      // Ex.: "5511999999999" (somente dígitos, DDI + DDD + número)
+  email: "",         // Opcional: e-mail de contato para exibição
+  rsvpDeadline: "",  // Opcional: Ex.: "10/01/2027"
+  endpoint: "",      // Opcional: URL de endpoint JSON (POST)
+  endereco: "Praça Comandante Eduardo de Oliveira, 158/160, Parque Edu Chaves, São Paulo, SP, 02233-060"
+};
+var EVENT_ISO = "2027-01-29T19:00:00-03:00";
+var STORAGE_KEY = "convite_me_15_rsvp_v1";
+// ============================================================
+
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var body = document.body;
+  var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var soundOn = true;
+  var compCount = 0;
+  var audioCtx = null;
+
+  /* ---------- Utilities ---------- */
+  var toastTimer = 0;
+  function showToast(msg) {
+    var t = $("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove("show"); }, 2600);
+  }
+
+  function copyText(text, okMsg) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        showToast(okMsg);
+      }).catch(function () {
+        fallbackCopy(text, okMsg);
+      });
+    } else {
+      fallbackCopy(text, okMsg);
+    }
+  }
+
+  function fallbackCopy(text, okMsg) {
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      showToast(okMsg);
+    } catch (e) {
+      showToast("Não foi possível copiar automaticamente.");
+    }
+  }
+
+  /* ---------- Soft Web Audio Chime (zero external assets) ---------- */
+  function playChime() {
+    if (!soundOn || calm) return;
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!audioCtx) audioCtx = new AC();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      var notes = [523.25, 659.25, 783.99, 1046.5];
+      var now = audioCtx.currentTime;
+      notes.forEach(function (freq, idx) {
+        var osc = audioCtx.createOscillator();
+        var gain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, now + idx * 0.08);
+        gain.gain.setValueAtTime(0.0001, now + idx * 0.08);
+        gain.gain.exponentialRampToValueAtTime(0.035, now + idx * 0.08 + 0.04);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.08 + 1.15);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now + idx * 0.08);
+        osc.stop(now + idx * 0.08 + 1.2);
+      });
+    } catch (e) { /* audio optional */ }
+  }
+
+  /* ---------- Config bindings ---------- */
+  $("mapsBtn").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(CONFIG.endereco);
+  if (CONFIG.whatsapp || CONFIG.endpoint) $("hostNote").hidden = true;
+  if (CONFIG.rsvpDeadline) {
+    $("deadlineBadge").textContent = "Confirmar até " + CONFIG.rsvpDeadline;
+    $("deadlineBadge").hidden = false;
+  }
+
+  /* ---------- Global Canvas (#fx): Bokeh + Stardust + Bursts ---------- */
+  var fx = $("fx"), fxCtx = fx.getContext("2d");
+  var W = 0, H = 0, rafFx = 0;
+  var bokeh = [], dust = [], bursts = [];
+
+  function initFx() {
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth;
+    H = window.innerHeight;
+    fx.width = W * dpr;
+    fx.height = H * dpr;
+    fxCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    var bCount = W < 600 ? 10 : 18;
+    bokeh = [];
+    for (var i = 0; i < bCount; i++) {
+      bokeh.push({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        r: 24 + Math.random() * 58,
+        vx: (Math.random() - 0.5) * 0.14,
+        vy: -0.06 - Math.random() * 0.12,
+        a: 0.03 + Math.random() * 0.055,
+        hue: Math.random() > 0.4 ? "220,232,255" : "169,197,255"
+      });
+    }
+
+    var dCount = W < 600 ? 44 : 80;
+    dust = [];
+    for (var j = 0; j < dCount; j++) {
+      dust.push({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        r: 0.55 + Math.random() * 1.5,
+        vy: 0.08 + Math.random() * 0.28,
+        vx: (Math.random() - 0.5) * 0.08,
+        p: Math.random() * Math.PI * 2,
+        star: Math.random() > 0.84
+      });
+    }
+  }
+
+  function spawnBurst(cx, cy, count) {
+    if (calm) return;
+    for (var i = 0; i < count; i++) {
+      var ang = Math.random() * Math.PI * 2;
+      var spd = 1.4 + Math.random() * 4.8;
+      bursts.push({
+        x: cx,
+        y: cy,
+        vx: Math.cos(ang) * spd,
+        vy: Math.sin(ang) * spd - 0.9,
+        life: 1,
+        decay: 0.012 + Math.random() * 0.015,
+        r: 1.2 + Math.random() * 2.4,
+        star: Math.random() > 0.65,
+        col: Math.random() > 0.3 ? "#ffffff" : "#a9c5ff"
+      });
+    }
+  }
+
+  function drawStar(ctx, x, y, r) {
+    ctx.beginPath();
+    ctx.moveTo(x, y - r * 2.2);
+    ctx.quadraticCurveTo(x, y, x + r * 2.2, y);
+    ctx.quadraticCurveTo(x, y, x, y + r * 2.2);
+    ctx.quadraticCurveTo(x, y, x - r * 2.2, y);
+    ctx.quadraticCurveTo(x, y, x, y - r * 2.2);
+    ctx.fill();
+  }
+
+  function renderFx(still) {
+    fxCtx.clearRect(0, 0, W, H);
+
+    // Bokeh
+    for (var i = 0; i < bokeh.length; i++) {
+      var b = bokeh[i];
+      var g = fxCtx.createRadialGradient(b.x, b.y, 0, b.x, b.y, b.r);
+      g.addColorStop(0, "rgba(" + b.hue + "," + b.a + ")");
+      g.addColorStop(0.65, "rgba(" + b.hue + "," + (b.a * 0.35) + ")");
+      g.addColorStop(1, "rgba(" + b.hue + ",0)");
+      fxCtx.fillStyle = g;
+      fxCtx.beginPath();
+      fxCtx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+      fxCtx.fill();
+      if (!still) {
+        b.x += b.vx;
+        b.y += b.vy;
+        if (b.y < -b.r) b.y = H + b.r;
+        if (b.x < -b.r) b.x = W + b.r;
+        if (b.x > W + b.r) b.x = -b.r;
+      }
+    }
+
+    // Stardust
+    for (var j = 0; j < dust.length; j++) {
+      var s = dust[j];
+      var alpha = still ? 0.5 : 0.25 + 0.72 * Math.abs(Math.sin(s.p));
+      fxCtx.globalAlpha = alpha;
+      fxCtx.fillStyle = "#eef3ff";
+      if (s.star) {
+        drawStar(fxCtx, s.x, s.y, s.r * 1.15);
+      } else {
+        fxCtx.beginPath();
+        fxCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        fxCtx.fill();
+      }
+      if (!still) {
+        s.p += 0.024;
+        s.y -= s.vy;
+        s.x += s.vx;
+        if (s.y < -6) { s.y = H + 6; s.x = Math.random() * W; }
+      }
+    }
+
+    // Bursts & pointer micro-sparkles
+    for (var k = bursts.length - 1; k >= 0; k--) {
+      var p = bursts[k];
+      fxCtx.globalAlpha = Math.max(0, p.life);
+      fxCtx.fillStyle = p.col;
+      if (p.star) drawStar(fxCtx, p.x, p.y, p.r);
+      else {
+        fxCtx.beginPath();
+        fxCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        fxCtx.fill();
+      }
+      if (!still) {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.045;
+        p.vx *= 0.985;
+        p.life -= p.decay;
+        if (p.life <= 0) bursts.splice(k, 1);
+      }
+    }
+    fxCtx.globalAlpha = 1;
+  }
+
+  /* ---------- Hero Card Top Silver Glitter Waterfall Canvas (#glitter) ---------- */
+  var gl = $("glitter"), glCtx = gl.getContext("2d");
+  var gW = 0, gH = 0, rafGl = 0, specks = [], flares = [];
+
+  function initGlitter() {
+    var rect = gl.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    gW = rect.width;
+    gH = rect.height;
+    gl.width = gW * dpr;
+    gl.height = gH * dpr;
+    glCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    var count = gW < 420 ? 520 : 760;
+    specks = [];
+    for (var i = 0; i < count; i++) {
+      // Exponential distribution concentrated along top edge, cascading down
+      var u = Math.pow(Math.random(), 2.05);
+      var y = u * gH * 0.96;
+      var x = Math.random() * gW;
+      // Slight radial scatter around upper center like original card
+      var size = 0.55 + (1 - u) * 1.45 * Math.random() + 0.35;
+      var tone = Math.random();
+      var col = tone > 0.65 ? "#ffffff" : (tone > 0.25 ? "#d2dcf0" : "#8e9dba");
+      specks.push({
+        x: x,
+        y: y,
+        r: size,
+        baseA: (1 - u * 0.78) * (0.45 + Math.random() * 0.55),
+        p: Math.random() * Math.PI * 2,
+        spd: 0.018 + Math.random() * 0.04,
+        col: col
+      });
+    }
+
+    flares = [
+      { x: gW * 0.19, y: gH * 0.34, r: 7.5, p: 0.4 },
+      { x: gW * 0.82, y: gH * 0.28, r: 6.5, p: 1.9 },
+      { x: gW * 0.86, y: gH * 0.68, r: 8.5, p: 3.1 },
+      { x: gW * 0.14, y: gH * 0.72, r: 5.5, p: 4.5 },
+      { x: gW * 0.52, y: gH * 0.14, r: 6.0, p: 2.4 }
+    ];
+  }
+
+  function renderGlitter(still) {
+    if (!gW || !gH) return;
+    glCtx.clearRect(0, 0, gW, gH);
+
+    // Subtle silver mist wash at top edge
+    var wash = glCtx.createLinearGradient(0, 0, 0, gH);
+    wash.addColorStop(0, "rgba(235,241,255,0.34)");
+    wash.addColorStop(0.32, "rgba(195,208,234,0.16)");
+    wash.addColorStop(0.75, "rgba(140,162,206,0.04)");
+    wash.addColorStop(1, "rgba(7,20,51,0)");
+    glCtx.fillStyle = wash;
+    glCtx.fillRect(0, 0, gW, gH);
+
+    for (var i = 0; i < specks.length; i++) {
+      var s = specks[i];
+      var tw = still ? 0.85 : 0.45 + 0.55 * Math.sin(s.p);
+      glCtx.globalAlpha = Math.max(0.08, s.baseA * tw);
+      glCtx.fillStyle = s.col;
+      glCtx.beginPath();
+      glCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      glCtx.fill();
+      if (!still) s.p += s.spd;
+    }
+
+    // 4-point diamond flares
+    for (var j = 0; j < flares.length; j++) {
+      var f = flares[j];
+      var pulse = still ? 0.8 : 0.45 + 0.55 * Math.sin(f.p);
+      var rad = f.r * (0.85 + 0.25 * pulse);
+      glCtx.globalAlpha = 0.55 * pulse;
+      var rg = glCtx.createRadialGradient(f.x, f.y, 0, f.x, f.y, rad * 2.2);
+      rg.addColorStop(0, "rgba(255,255,255,0.95)");
+      rg.addColorStop(0.35, "rgba(200,220,255,0.35)");
+      rg.addColorStop(1, "rgba(200,220,255,0)");
+      glCtx.fillStyle = rg;
+      glCtx.beginPath();
+      glCtx.arc(f.x, f.y, rad * 2.2, 0, Math.PI * 2);
+      glCtx.fill();
+
+      glCtx.globalAlpha = 0.85 * pulse;
+      glCtx.fillStyle = "#ffffff";
+      drawStar(glCtx, f.x, f.y, rad * 0.55);
+      if (!still) f.p += 0.03;
+    }
+    glCtx.globalAlpha = 1;
+  }
+
+  /* ---------- Animation Loops & Calm Mode ---------- */
+  function loopFx() {
+    if (calm || document.hidden) { rafFx = 0; return; }
+    renderFx(false);
+    rafFx = requestAnimationFrame(loopFx);
+  }
+  function loopGl() {
+    if (calm || document.hidden) { rafGl = 0; return; }
+    renderGlitter(false);
+    rafGl = requestAnimationFrame(loopGl);
+  }
+
+  function setCalm(v) {
+    calm = v;
+    body.classList.toggle("calm", v);
+    $("motionLbl").textContent = v ? "Ativar animações" : "Reduzir animações";
+    $("motionBtn").setAttribute("aria-pressed", String(v));
+    if (v) {
+      if (rafFx) { cancelAnimationFrame(rafFx); rafFx = 0; }
+      if (rafGl) { cancelAnimationFrame(rafGl); rafGl = 0; }
+      $("heroCard").style.transform = "";
+      renderFx(true);
+      renderGlitter(true);
+    } else {
+      if (!rafFx) loopFx();
+      if (!rafGl) loopGl();
+    }
+  }
+
+  $("motionBtn").onclick = function () { setCalm(!calm); };
+  $("soundBtn").onclick = function () {
+    soundOn = !soundOn;
+    $("soundBtn").setAttribute("aria-pressed", String(soundOn));
+    $("soundBtn").setAttribute("aria-label", soundOn ? "Silenciar som ambiente" : "Ativar som ambiente");
+    $("soundIcoOn").hidden = !soundOn;
+    $("soundIcoOff").hidden = soundOn;
+    showToast(soundOn ? "Som ativado" : "Som silenciado");
+  };
+
+  /* ---------- Pointer sparkle trail & 3D hero tilt ---------- */
+  var lastSpark = 0;
+  window.addEventListener("pointermove", function (e) {
+    if (calm) return;
+    var now = performance.now();
+    if (now - lastSpark > 55) {
+      lastSpark = now;
+      if (bursts.length < 140) {
+        bursts.push({
+          x: e.clientX,
+          y: e.clientY,
+          vx: (Math.random() - 0.5) * 0.5,
+          vy: -0.35 - Math.random() * 0.45,
+          life: 0.75,
+          decay: 0.025,
+          r: 1.1 + Math.random() * 1.1,
+          star: Math.random() > 0.65,
+          col: "#eef3ff"
+        });
+      }
+    }
+  }, { passive: true });
+
+  var heroCard = $("heroCard"), heroGlare = $("heroGlare");
+  var finePtr = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  if (finePtr) {
+    heroCard.addEventListener("pointermove", function (e) {
+      if (calm) return;
+      var r = heroCard.getBoundingClientRect();
+      var nx = (e.clientX - r.left) / r.width;
+      var ny = (e.clientY - r.top) / r.height;
+      var rx = (0.5 - ny) * 6.5; // max ±3.25deg
+      var ry = (nx - 0.5) * 6.5;
+      heroCard.style.transform = "rotateX(" + rx.toFixed(2) + "deg) rotateY(" + ry.toFixed(2) + "deg)";
+      heroGlare.style.setProperty("--gx", (nx * 100).toFixed(1) + "%");
+      heroGlare.style.setProperty("--gy", (ny * 100).toFixed(1) + "%");
+    });
+    heroCard.addEventListener("pointerleave", function () {
+      heroCard.style.transform = "";
+    });
+  }
+
+  /* ---------- Scroll Progress & Reveal Observer ---------- */
+  window.addEventListener("scroll", function () {
+    var maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    var p = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+    $("scrollBar").style.transform = "scaleX(" + p.toFixed(4) + ")";
+  }, { passive: true });
+
+  var io = "IntersectionObserver" in window ? new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("on");
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.14 }) : null;
+
+  function revealAll() {
+    document.querySelectorAll(".rv").forEach(function (el) {
+      if (io) io.observe(el);
+      else el.classList.add("on");
+    });
+  }
+
+  /* ---------- Cover Open ---------- */
+  $("openBtn").onclick = function (e) {
+    var r = $("openBtn").getBoundingClientRect();
+    spawnBurst(r.left + r.width / 2, r.top + r.height / 2, 42);
+    playChime();
+    var c = $("cover");
+    c.classList.add("out");
+    body.classList.remove("lock");
+    body.classList.add("opened");
+    initGlitter();
+    if (calm) renderGlitter(true);
+    revealAll();
+    setTimeout(function () {
+      c.hidden = true;
+      $("inv").focus({ preventScroll: true });
+    }, calm ? 0 : 950);
+  };
+
+  /* ---------- Live Countdown ---------- */
+  var targetMs = new Date(EVENT_ISO).getTime();
+  function pad2(n) { return n < 10 ? "0" + n : String(n); }
+  function updateCountdown() {
+    var diff = targetMs - Date.now();
+    if (diff <= 0) {
+      $("countdown").innerHTML = '<div class="cd-done foil">É hoje! Nos vemos às 19h no Buffet DF.</div>';
+      return false;
+    }
+    var totalSec = Math.floor(diff / 1000);
+    var d = Math.floor(totalSec / 86400);
+    var h = Math.floor((totalSec % 86400) / 3600);
+    var m = Math.floor((totalSec % 3600) / 60);
+    var s = totalSec % 60;
+    $("cdD").textContent = String(d);
+    $("cdH").textContent = pad2(h);
+    $("cdM").textContent = pad2(m);
+    $("cdS").textContent = pad2(s);
+    return true;
+  }
+  if (updateCountdown()) {
+    setInterval(updateCountdown, 1000);
+  }
+
+  /* ---------- Concierge: .ics Calendar & Copy Address ---------- */
+  $("icsBtn").onclick = function () {
+    var ics = [
+      "BEGIN:VCALENDAR",
+      "VERSION:2.0",
+      "PRODID:-//Convite 15 Anos//Marilhya Eduarda//PT-BR",
+      "CALSCALE:GREGORIAN",
+      "BEGIN:VEVENT",
+      "UID:marilhya-eduarda-15anos-2027@convite",
+      "DTSTAMP:20261213T090000Z",
+      "DTSTART:20270129T220000Z",
+      "DTEND:20270130T050000Z",
+      "SUMMARY:15 Anos — Marilhya Eduarda",
+      "LOCATION:Buffet DF - Praça Comandante Eduardo de Oliveira\\, 158/160\\, Parque Edu Chaves\\, São Paulo - SP\\, 02233-060",
+      "DESCRIPTION:Festa de 15 anos de Marilhya Eduarda. Dress Code: Esporte Fino / Gala.",
+      "END:VEVENT",
+      "END:VCALENDAR"
+    ].join("\r\n");
+    var blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "15-anos-Marilhya-Eduarda.ics";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    showToast("Evento salvo na sua agenda (.ics)");
+  };
+
+  $("copyAddrBtn").onclick = function () {
+    var btn = $("copyAddrBtn");
+    copyText("Buffet DF — " + CONFIG.endereco, "Endereço copiado!");
+    btn.classList.add("ok");
+    btn.querySelector("span").textContent = "Copiado!";
+    setTimeout(function () {
+      btn.classList.remove("ok");
+      btn.querySelector("span").textContent = "Copiar Endereço";
+    }, 2200);
+  };
+
+  /* ---------- RSVP Form & Receipt ---------- */
+  function syncStepper() {
+    $("stepVal").textContent = String(compCount);
+    $("stepMinus").disabled = compCount <= 0;
+    $("stepPlus").disabled = compCount >= 10;
+  }
+  $("stepMinus").onclick = function () { if (compCount > 0) { compCount--; syncStepper(); } };
+  $("stepPlus").onclick = function () { if (compCount < 10) { compCount++; syncStepper(); } };
+  syncStepper();
+
+  document.querySelectorAll('input[name="presenca"]').forEach(function (radio) {
+    radio.onchange = function () {
+      $("accExtra").classList.toggle("open", radio.value === "sim");
+    };
+  });
+
+  function buildMessage(data) {
+    if (data.presenca === "sim") {
+      var msg = "Olá! Aqui é " + data.nome + ". Confirmo presença nos 15 anos de Marilhya Eduarda" +
+        (data.acompanhantes ? ", com " + data.acompanhantes + " acompanhante(s)" : "") + ".";
+      if (data.recado) msg += " Recado: \"" + data.recado + "\"";
+      return msg;
+    }
+    return "Olá! Aqui é " + data.nome + ". Infelizmente não poderei comparecer aos 15 anos de Marilhya Eduarda. Obrigado(a) pelo convite!";
+  }
+
+  function escapeHtml(str) {
+    return str.replace(/[&<>"']/g, function (c) {
+      return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" })[c];
+    });
+  }
+
+  function showReceipt(data) {
+    $("rsvpForm").hidden = true;
+    $("rsvpReceipt").hidden = false;
+
+    var going = data.presenca === "sim";
+    $("receiptTitle").textContent = going ? "Presença confirmada!" : "Resposta registrada";
+    var html = "<strong>Convidado(a):</strong> " + escapeHtml(data.nome) + "<br>" +
+      "<strong>Status:</strong> " + (going ? "Confirmado — nos vemos lá!" : "Não poderá comparecer");
+    if (going) {
+      html += "<br><strong>Acompanhantes:</strong> " + data.acompanhantes;
+      if (data.recado) html += "<br><strong>Recado:</strong> \"" + escapeHtml(data.recado) + "\"";
+    }
+    $("receiptSummary").innerHTML = html;
+
+    var actions = $("receiptActions");
+    actions.innerHTML = "";
+    var waText = buildMessage(data);
+
+    if (CONFIG.whatsapp) {
+      var waBtn = document.createElement("a");
+      waBtn.className = "cta-foil";
+      waBtn.target = "_blank";
+      waBtn.rel = "noopener noreferrer";
+      waBtn.href = "https://wa.me/" + CONFIG.whatsapp.replace(/\D/g, "") + "?text=" + encodeURIComponent(waText);
+      waBtn.textContent = "Enviar via WhatsApp";
+      actions.appendChild(waBtn);
+    }
+
+    var copyBtn = document.createElement("button");
+    copyBtn.type = "button";
+    copyBtn.className = CONFIG.whatsapp ? "btn-ghost" : "cta-foil";
+    copyBtn.textContent = "Copiar mensagem de confirmação";
+    copyBtn.onclick = function () { copyText(waText, "Mensagem copiada!"); };
+    actions.appendChild(copyBtn);
+  }
+
+  $("editRsvpBtn").onclick = function () {
+    $("rsvpReceipt").hidden = true;
+    $("rsvpForm").hidden = false;
+    $("st").textContent = "";
+    $("st").className = "";
+  };
+
+  $("rsvpForm").onsubmit = function (e) {
+    e.preventDefault();
+    var st = $("st");
+    var nome = $("nome").value.trim();
+    var chosen = document.querySelector('input[name="presenca"]:checked');
+    st.className = "";
+    st.textContent = "";
+
+    if (!nome) {
+      st.className = "bad";
+      st.textContent = "Por favor, informe seu nome completo.";
+      $("rsvpForm").classList.remove("shake");
+      void $("rsvpForm").offsetWidth;
+      $("rsvpForm").classList.add("shake");
+      $("nome").focus();
+      return;
+    }
+    if (!chosen) {
+      st.className = "bad";
+      st.textContent = "Selecione se você vai comparecer.";
+      $("rsvpForm").classList.remove("shake");
+      void $("rsvpForm").offsetWidth;
+      $("rsvpForm").classList.add("shake");
+      return;
+    }
+
+    var payload = {
+      nome: nome,
+      presenca: chosen.value,
+      acompanhantes: chosen.value === "sim" ? compCount : 0,
+      recado: chosen.value === "sim" ? $("recado").value.trim() : "",
+      savedAt: new Date().toISOString()
+    };
+
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(payload)); } catch (err) { /* ignore file:// restriction */ }
+
+    if (payload.presenca === "sim") {
+      var rect = $("rsvpCard").getBoundingClientRect();
+      spawnBurst(rect.left + rect.width / 2, rect.top + rect.height * 0.45, 52);
+      playChime();
+    }
+
+    if (CONFIG.endpoint) {
+      st.textContent = "Enviando confirmação…";
+      fetch(CONFIG.endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      }).then(function (res) {
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        showReceipt(payload);
+      }).catch(function () {
+        st.className = "bad";
+        st.textContent = "Não foi possível enviar ao servidor agora. Você pode copiar sua mensagem abaixo.";
+        showReceipt(payload);
+      });
+    } else {
+      showReceipt(payload);
+    }
+  };
+
+  /* Restore saved RSVP if present */
+  try {
+    var saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      var parsed = JSON.parse(saved);
+      if (parsed && parsed.nome && parsed.presenca) {
+        $("nome").value = parsed.nome;
+        compCount = parsed.acompanhantes || 0;
+        syncStepper();
+        if (parsed.recado) $("recado").value = parsed.recado;
+        var radio = document.querySelector('input[name="presenca"][value="' + parsed.presenca + '"]');
+        if (radio) {
+          radio.checked = true;
+          $("accExtra").classList.toggle("open", parsed.presenca === "sim");
+        }
+        showReceipt(parsed);
+      }
+    }
+  } catch (err) { /* ignore */ }
+
+  /* ---------- Init & Resize ---------- */
+  initFx();
+  initGlitter();
+  if ("ResizeObserver" in window) {
+    new ResizeObserver(function () {
+      initGlitter();
+      if (calm) renderGlitter(true);
+    }).observe($("heroCard"));
+  }
+  window.addEventListener("resize", function () {
+    initFx();
+    initGlitter();
+    if (calm) { renderFx(true); renderGlitter(true); }
+  });
+  document.addEventListener("visibilitychange", function () {
+    if (!document.hidden && !calm) {
+      if (!rafFx) loopFx();
+      if (!rafGl) loopGl();
+    }
+  });
+
+  setCalm(calm);
+})();
+</script>
+</body>
+</html>
